@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J - JCJenson Digital Clock</title>
+    <style>
+        /* Desain Latar Belakang */
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #ffcc00; /* Kuning khas J */
+            overflow: hidden;
+        }
+
+        /* Wadah Utama */
+        .container {
+            text-align: center;
+            border: 2px solid #ffcc00;
+            padding: 40px 30px;
+            border-radius: 30px;
+            background: linear-gradient(145deg, #1a1a1a, #000000);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.2);
+            width: 350px;
+            position: relative;
+        }
+
+        /* Gambar J */
+        .j-image {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #ffcc00;
+            margin-bottom: 20px;
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .j-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tampilan Waktu */
+        .time {
+            font-size: 3.8rem;
+            font-weight: 900;
+            text-shadow: 0 0 15px #ffcc00;
+            margin: 5px 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Tampilan Tanggal */
+        .date {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        /* Label Perusahaan */
+        .corporate-tag {
+            font-size: 0.65rem;
+            color: #555;
+            letter-spacing: 5px;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+
+        /* Efek Kedip Sensor */
+        .status-dot {
+            height: 10px;
+            width: 10px;
+            background-color: #ffcc00;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="https://image2url.com/r2/bucket1/images/1767862014759-5df183ed-b148-4050-8df9-c329c6efe8e9.jpg" 
+         alt="Serial Designation J" class="j-image">
+    
+    <div class="date" id="date">MEMUAT...</div>
+    <div class="time" id="clock">00:00:00</div>
+    
+    <div style="font-size: 0.9rem; margin-top: 10px;">
+        <span class="status-dot"></span> STATUS: ACTIVE
+    </div>
+
+    <div class="corporate-tag">JCJENSON (IN SPAAAAACE!)</div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        
+        // Update Jam
+        const h = now.getHours().toString().padStart(2, '0');
+        const m = now.getMinutes().toString().padStart(2, '0');
+        const s = now.getSeconds().toString().padStart(2, '0');
+        document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+
+        // Update Tanggal
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('date').textContent = now.toLocaleDateString('id-ID', options);
+    }
+
+    // Jalankan setiap detik
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
